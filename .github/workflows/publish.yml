@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/phi-guard/
+      url: https://pypi.org/project/phiguard-audit/
     permissions:
       id-token: write
     steps:

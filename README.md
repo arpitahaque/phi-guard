@@ -1,6 +1,7 @@
 # PHI-Guard
 
 [![tests](https://github.com/arpitahaque/phi-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/arpitahaque/phi-guard/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/phiguard-audit)](https://pypi.org/project/phiguard-audit/)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/arpitahaque/phi-guard/blob/main/LICENSE)
 
@@ -23,6 +24,15 @@ Healthcare data breaches are often caused by insiders who can see more than they
 ## Quick start
 
 Requires Python 3.10+. No third-party packages are needed to run it (pytest only for tests).
+
+Install from PyPI:
+
+```bash
+pip install phiguard-audit
+phiguard demo
+```
+
+Or run from source:
 
 ```bash
 git clone https://github.com/arpitahaque/phi-guard.git
