@@ -24,3 +24,4 @@ jobs:
         run: |
           python -m phiguard demo
           python -m phiguard verify
+          python -m phiguard evaluate

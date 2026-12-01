@@ -7,7 +7,7 @@ authors:
     given-names: Arpita
     affiliation: Minnesota State University Moorhead
     orcid: "https://orcid.org/0009-0001-7853-3611"
-version: 0.2.0
+version: 0.2.1
 date-released: 2026-12-01
 license: MIT
 doi: 10.5281/zenodo.24714517

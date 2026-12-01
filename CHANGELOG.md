@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1] - 2026-12-01
+
+### Fixed
+- `phiguard evaluate` failed with a SyntaxError on Python 3.10 and 3.11.
+- Releases now run the full test suite on Python 3.10 to 3.13 before uploading to PyPI.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added

@@ -103,7 +103,7 @@ class _Forms:
         elif f == "rel_comma":
             b.add(rel.replace(" named", "") + ", "); b.add(name, "OTHER_NAME"); b.add(",")
         elif f == "name_paren":
-            b.add(name, "OTHER_NAME"); b.add(f" ({rel.replace(' named', '').replace("pt's", "pt's")})")
+            b.add(name, "OTHER_NAME"); b.add(" (" + rel.replace(" named", "") + ")")
         elif f == "colleague":
             b.add("a colleague, "); b.add(name, "OTHER_NAME"); b.add(",")
         else:
