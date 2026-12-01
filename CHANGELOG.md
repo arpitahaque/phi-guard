@@ -1,12 +1,17 @@
 # Changelog
 
-## [Unreleased]
-
-### Changed
-- `phiguard anomalies` groups after-hours reads into one line per user per day; `--all` lists each read.
+## [0.2.0] - 2026-12-01
 
 ### Added
+- `phiguard evaluate`: precision, recall and F1 for the free-text scrubber on 200 held-out labeled synthetic notes, with per-type results (`docs/evaluation.md`).
+- Scrubber rules for written and abbreviated dates, ages over 89, street addresses, health plan and member IDs, SSNs without dashes, `www.` links, `+1` phone numbers, MRN variants, and names introduced by titles or relationship words.
+- `deidentify.find_phi` returns identifier spans so detection can be measured.
 - Demo GIF in the README.
+
+### Changed
+- Held-out recall improved from 44.5% (v0.1) to 84.1% with 100% precision.
+- `phiguard anomalies` groups after-hours reads into one line per user per day; `--all` lists each read.
+- The phone and address rules no longer remove surrounding brackets or sentence punctuation.
 
 ## [0.1.0] - 2026-12-01
 

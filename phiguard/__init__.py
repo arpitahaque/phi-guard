@@ -12,4 +12,4 @@ clinic database:
 All data is synthetic. Never load real patient data into this project.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

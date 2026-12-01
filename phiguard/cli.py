@@ -49,6 +49,8 @@ def main(argv=None) -> int:
                     help="list every after-hours read instead of one line per user per day")
     ex = sub.add_parser("export", help="write a de-identified research CSV")
     ex.add_argument("--out", default="research_export.csv")
+    ev = sub.add_parser("evaluate", help="measure de-identification precision and recall")
+    ev.add_argument("--out", help="also write the full Markdown results to this file")
     rp = sub.add_parser("report", help="write the compliance report")
     rp.add_argument("--out", default="compliance_report.md")
     args = p.parse_args(argv)
@@ -65,6 +67,21 @@ def main(argv=None) -> int:
             f.write(md)
         print(md)
         print(f"Database: {args.db}  Report: compliance_report.md")
+        return 0
+
+    if args.cmd == "evaluate":
+        from . import evaluation
+        res = evaluation.run()
+        for split in ("dev", "test"):
+            for name in ("baseline", "current"):
+                r = res[split][name]
+                print(f"{split:4} {name:8} precision={r['precision']:.3f} "
+                      f"recall={r['recall']:.3f} f1={r['f1']:.3f} "
+                      f"({r['caught']}/{r['phi_spans']} PHI spans fully removed)")
+        if args.out:
+            with open(args.out, "w") as fh:
+                fh.write(evaluation.markdown(res))
+            print(f"Wrote {args.out}")
         return 0
 
     conn = schema.connect(args.db)

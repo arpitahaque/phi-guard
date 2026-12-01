@@ -83,3 +83,28 @@ def test_planted_threats_are_detected(conn):
     synthetic.simulate_activity(conn)
     rules = {f["rule"] for f in anomaly.detect(conn)}
     assert {"BULK_ACCESS", "AFTER_HOURS", "BREAK_GLASS", "REPEATED_DENIALS"} <= rules
+
+
+def test_scrubber_handles_extended_formats():
+    text = ("Met pt's sister Maya Lopez and Mrs. Garcia on March 3, 2026 at 1420 Maple Ave. "
+            "92-year-old. SSN 123456789, member ID BCX48219031, MRN: A-48219, "
+            "www.example.org/x. Call (218) 555-0142.")
+    out = deidentify.scrub_text(text, [])
+    for leaked in ("Maya", "Garcia", "March 3", "1420 Maple", "92-year", "123456789",
+                   "BCX48219031", "48219", "www.example", "555-0142"):
+        assert leaked not in out, leaked
+    assert "Call [PHONE]." in out          # punctuation around spans is preserved
+
+
+def test_scrubber_leaves_clinical_lookalikes_alone():
+    text = "PHQ-9 score of 14, BP 118/76, ICD-10 F41.1, a 45-year-old, Dr. Rivera, session 6 of 12."
+    assert deidentify.scrub_text(text, []) == text
+
+
+def test_evaluation_current_beats_baseline():
+    from phiguard import evaluation
+    res = evaluation.run(n=60)
+    test = res["test"]
+    assert test["current"]["recall"] > test["baseline"]["recall"]
+    assert test["current"]["precision"] >= 0.95
+    assert evaluation.build_notes("test", 5)[0][0].text == evaluation.build_notes("test", 5)[0][0].text

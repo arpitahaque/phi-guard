@@ -55,6 +55,22 @@ The demo simulates one week of normal clinic activity plus three planted insider
 
 All three are caught. See [`docs/sample_compliance_report.md`](https://github.com/arpitahaque/phi-guard/blob/main/docs/sample_compliance_report.md) for the output.
 
+## Evaluation
+
+How well does the free-text scrubber remove PHI? `phiguard evaluate` builds 200 held-out synthetic clinical notes with 566 labeled identifiers across 12 Safe Harbor types, plus look-alike text that is not PHI (test scores, doses, vital signs, diagnosis codes, clinician names), and scores the scrubber against them.
+
+| Scrubber | Precision | Recall | F1 |
+|---|---|---|---|
+| v0.1 baseline (8 regex rules + roster names) | 100.0% | 44.5% | 61.6% |
+| v0.2 (format + context rules) | 100.0% | **84.1%** | **91.4%** |
+
+The biggest gains came from written dates (27% to 100% recall), relatives' names that are not in the patient roster (0% to 59%), health plan IDs (0% to 79%), addresses and ages over 89. The remaining misses are formats the rules were never shown, such as `PO Box` addresses, 7-digit phone numbers and names introduced without a relationship word. These are good candidates for NLP-based detection. Full per-type results, misses and limitations: [`docs/evaluation.md`](https://github.com/arpitahaque/phi-guard/blob/main/docs/evaluation.md).
+
+```bash
+phiguard evaluate                          # print the scores
+phiguard evaluate --out evaluation.md      # also write the full report
+```
+
 ## Run the tests
 
 ```bash
@@ -75,16 +91,17 @@ phiguard/
   audit.py       hash-chained audit logging and verification
   anomaly.py     insider-threat detection rules
   deidentify.py  HIPAA Safe Harbor export and text scrubbing
+  evaluation.py  labeled synthetic notes and precision/recall scoring
   synthetic.py   synthetic clinic data and simulated activity
   report.py      compliance report mapped to the Security Rule
   cli.py         command-line interface
 tests/           pytest suite
-docs/            sample report
+docs/            sample report, evaluation results, demo GIF
 ```
 
 ## Limitations and future work
 
-- The rule-based text scrubber catches structured identifiers and known names but is not a substitute for a validated clinical de-identification model; a next step is comparing it with NLP-based PHI detection.
+- The rule-based text scrubber reaches 84% recall on held-out synthetic notes (see Evaluation) but is not a substitute for a validated clinical de-identification model; next steps are testing on a public benchmark such as i2b2/n2c2 2014 and comparing with NLP-based PHI detection.
 - The restricted 3-digit ZIP list is an illustrative subset; production use should load the current U.S. Census list.
 - Anomaly thresholds are fixed; future work could learn per-role baselines from historical audit data.
 - Hash-chaining detects tampering inside the database; anchoring periodic chain hashes to external storage would also protect against full-table replacement.
