@@ -2,6 +2,7 @@
 
 [![tests](https://github.com/arpitahaque/phi-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/arpitahaque/phi-guard/actions/workflows/tests.yml)
 [![PyPI](https://img.shields.io/pypi/v/phiguard-audit)](https://pypi.org/project/phiguard-audit/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24714517.svg)](https://doi.org/10.5281/zenodo.24714517)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/arpitahaque/phi-guard/blob/main/LICENSE)
 
@@ -90,6 +91,14 @@ docs/            sample report
 
 Arpita Haque, B.S. Computer Information Technology (Cybersecurity minor), Minnesota State University Moorhead.
 Related prior work: SecurePsych AI, a privacy-focused on-premise AI assistant for mental-health documentation.
+
+## Citation
+
+If you use PHI-Guard, please cite it:
+
+> Haque, A. (2026). *PHI-Guard: A HIPAA-Aligned Database Security and Audit Toolkit* (Version 0.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24714517
+
+GitHub's **Cite this repository** button provides BibTeX and other formats.
 
 ## Contributing and security
 

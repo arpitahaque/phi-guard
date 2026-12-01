@@ -9,6 +9,7 @@ authors:
 version: 0.1.0
 date-released: 2026-12-01
 license: MIT
+doi: 10.5281/zenodo.24714517
 repository-code: "https://github.com/arpitahaque/phi-guard"
 abstract: >-
   PHI-Guard demonstrates HIPAA Security Rule safeguards on a synthetic
