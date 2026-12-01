@@ -1,0 +1,90 @@
+# PHI-Guard
+
+[![tests](https://github.com/arpitahaque/phi-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/arpitahaque/phi-guard/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+**A HIPAA-aligned database security and auditing toolkit, demonstrated on a synthetic mental-health clinic database.**
+
+Healthcare data breaches are often caused by insiders who can see more than they need or who browse records they have no reason to open. PHI-Guard shows how a small clinic database can enforce the HIPAA "minimum necessary" standard, keep a tamper-evident record of every access, flag suspicious behavior for review, and release research data that meets the HIPAA Safe Harbor de-identification standard.
+
+> All data in this project is **synthetic**. Do not load real patient information into it.
+
+## What it does
+
+| Feature | HIPAA reference | How |
+|---|---|---|
+| Role-based access control | 45 CFR 164.312(a)(1), 164.502(b) | Each role (clinician, billing, front desk, admin, researcher) can read only the columns it needs. Clinicians can open only their own patients' notes unless they use logged "break-the-glass" emergency access. |
+| Tamper-evident audit log | 164.312(b), 164.312(c)(1) | Every read, write and denied attempt is appended to an audit table. Triggers block edits and deletes, and each row stores a SHA-256 hash of the previous row, so any change to history breaks the chain. |
+| Access-anomaly detection | 164.308(a)(1)(ii)(D) | Rules flag bulk access (20+ patients/day), after-hours PHI reads, break-the-glass use and repeated denied attempts. |
+| Safe Harbor de-identification | 164.514(b)(2) | Research export replaces patient IDs with keyed pseudonyms, reduces dates to year, groups ages 90+, truncates ZIP codes to 3 digits (or `000` for small areas), and scrubs names, SSNs, phones, emails, MRNs, dates, URLs and IPs from free-text notes. A verification pass checks for residual identifiers. |
+| Compliance report | Security Rule mapping | Generates a Markdown report summarizing audit integrity, flagged events and de-identification results. |
+
+## Quick start
+
+Requires Python 3.10+. No third-party packages are needed to run it (pytest only for tests).
+
+```bash
+git clone https://github.com/arpitahaque/phi-guard.git
+cd phi-guard
+pip install -e .               # optional: adds the `phiguard` command
+python -m phiguard demo        # build synthetic clinic, simulate a week, print report
+python -m phiguard verify      # check audit-log integrity
+python -m phiguard anomalies   # list flagged access events
+python -m phiguard export      # write de-identified research_export.csv
+```
+
+The demo simulates one week of normal clinic activity plus three planted insider-threat scenarios:
+
+1. A billing user opens 25+ patient records late one evening (bulk + after-hours access).
+2. A clinician is denied three times on a chart that is not theirs, then uses break-the-glass.
+3. A researcher tries to read identified clinical notes directly.
+
+All three are caught. See [`docs/sample_compliance_report.md`](docs/sample_compliance_report.md) for the output.
+
+## Run the tests
+
+```bash
+pip install -e ".[test]"
+python -m pytest -q
+```
+
+GitHub Actions runs the tests and the end-to-end demo on Python 3.10 to 3.13 for every push.
+
+Tests cover column-level access, denial logging, the clinician care-relationship rule, append-only enforcement, tamper detection on the hash chain, Safe Harbor helpers, residual-identifier checks and detection of each planted threat.
+
+## Project structure
+
+```
+phiguard/
+  schema.py      tables + append-only audit triggers
+  access.py      role policy and audited access layer
+  audit.py       hash-chained audit logging and verification
+  anomaly.py     insider-threat detection rules
+  deidentify.py  HIPAA Safe Harbor export and text scrubbing
+  synthetic.py   synthetic clinic data and simulated activity
+  report.py      compliance report mapped to the Security Rule
+  cli.py         command-line interface
+tests/           pytest suite
+docs/            sample report
+```
+
+## Limitations and future work
+
+- The rule-based text scrubber catches structured identifiers and known names but is not a substitute for a validated clinical de-identification model; a next step is comparing it with NLP-based PHI detection.
+- The restricted 3-digit ZIP list is an illustrative subset; production use should load the current U.S. Census list.
+- Anomaly thresholds are fixed; future work could learn per-role baselines from historical audit data.
+- Hash-chaining detects tampering inside the database; anchoring periodic chain hashes to external storage would also protect against full-table replacement.
+
+## Author
+
+Arpita Haque, B.S. Computer Information Technology (Cybersecurity minor), Minnesota State University Moorhead.
+Related prior work: SecurePsych AI, a privacy-focused on-premise AI assistant for mental-health documentation.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Release notes are in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE)
