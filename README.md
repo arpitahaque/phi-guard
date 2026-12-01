@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/arpitahaque/phi-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/arpitahaque/phi-guard/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/arpitahaque/phi-guard/blob/main/LICENSE)
 
 **A HIPAA-aligned database security and auditing toolkit, demonstrated on a synthetic mental-health clinic database.**
 
@@ -40,7 +40,7 @@ The demo simulates one week of normal clinic activity plus three planted insider
 2. A clinician is denied three times on a chart that is not theirs, then uses break-the-glass.
 3. A researcher tries to read identified clinical notes directly.
 
-All three are caught. See [`docs/sample_compliance_report.md`](docs/sample_compliance_report.md) for the output.
+All three are caught. See [`docs/sample_compliance_report.md`](https://github.com/arpitahaque/phi-guard/blob/main/docs/sample_compliance_report.md) for the output.
 
 ## Run the tests
 
@@ -83,8 +83,8 @@ Related prior work: SecurePsych AI, a privacy-focused on-premise AI assistant fo
 
 ## Contributing and security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Release notes are in [CHANGELOG.md](CHANGELOG.md).
+See [CONTRIBUTING.md](https://github.com/arpitahaque/phi-guard/blob/main/CONTRIBUTING.md) and [SECURITY.md](https://github.com/arpitahaque/phi-guard/blob/main/SECURITY.md). Release notes are in [CHANGELOG.md](https://github.com/arpitahaque/phi-guard/blob/main/CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/arpitahaque/phi-guard/blob/main/LICENSE)

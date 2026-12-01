@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "PHI-Guard: A HIPAA-Aligned Database Security and Audit Toolkit"
+type: software
+authors:
+  - family-names: Haque
+    given-names: Arpita
+    affiliation: Minnesota State University Moorhead
+version: 0.1.0
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/arpitahaque/phi-guard"
+abstract: >-
+  PHI-Guard demonstrates HIPAA Security Rule safeguards on a synthetic
+  clinic database: minimum-necessary role-based access control with logged
+  break-the-glass access, a tamper-evident SHA-256 hash-chained audit log,
+  insider-threat anomaly detection, and HIPAA Safe Harbor de-identification
+  for research exports.
+keywords:
+  - HIPAA
+  - database security
+  - audit logging
+  - de-identification
+  - healthcare
+  - access control
