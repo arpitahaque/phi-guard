@@ -24,6 +24,21 @@ NOTE_TEMPLATES = [
     "Session with {name}; mood stable. Emailed worksheet to {email}.",
     "Reviewed safety plan with {name}. Next visit {d}. SSN on file {ssn} verified for billing.",
     "{name} completed PHQ-9. Score decreased since last visit.",
+    "{name} completed GAD-7; score in moderate range. Practiced box breathing in session.",
+    "Intake for {name}, MRN {mrn}. Presenting concern: low mood and poor concentration for six weeks.",
+    "{name} missed last appointment. Left voicemail at {phone} to reschedule.",
+    "Medication check-in with {name}. Reports mild nausea; will reassess on {d}.",
+    "{name} reports conflict with roommate. Worked on assertive communication skills.",
+    "Telehealth session with {name}. Link sent to {email}. Connection stable throughout.",
+    "{name} denies suicidal ideation today. Safety plan reviewed and unchanged.",
+    "Family session requested by {name}. Scheduled for {d}; consent form signed.",
+    "{name} journaling three times per week. Noted fewer panic episodes than last month.",
+    "Insurance pre-authorization for {name} (SSN {ssn}) submitted; awaiting response.",
+    "{name} discussed grief following a recent loss. Plan: weekly sessions for one month.",
+    "Sleep hygiene education provided to {name}. Handout emailed to {email}.",
+    "{name} reports stress about final exams. Introduced a study-break routine.",
+    "Care coordination: spoke with {name}'s primary care office about lab results. Callback {phone}.",
+    "{name} (MRN {mrn}) reached treatment goals; discussed step-down to biweekly visits.",
 ]
 
 

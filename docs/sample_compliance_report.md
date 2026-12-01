@@ -31,5 +31,5 @@ _Synthetic data only. Mapped to the HIPAA Security Rule (45 CFR Part 164)._
 ## Sample de-identified record
 
 ```
-{'subject': 'P-5b8c75792258', 'age': '88', 'zip3': '560', 'state': 'MN', 'note_year': '2026', 'note_text': 'Reviewed safety plan with [NAME] [NAME]. Next visit [DATE]. SSN on file [SSN] verified for billing.'}
+{'subject': 'P-5b8c75792258', 'age': '88', 'zip3': '560', 'state': 'MN', 'note_year': '2026', 'note_text': '[NAME] [NAME] discussed grief following a recent loss. Plan: weekly sessions for one month.'}
 ```
