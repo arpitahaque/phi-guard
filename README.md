@@ -89,7 +89,7 @@ docs/            sample report
 
 ## Author
 
-Arpita Haque, B.S. Computer Information Technology (Cybersecurity minor), Minnesota State University Moorhead.
+Arpita Haque ([ORCID 0009-0001-7853-3611](https://orcid.org/0009-0001-7853-3611)), B.S. Computer Information Technology (Cybersecurity minor), Minnesota State University Moorhead.
 Related prior work: SecurePsych AI, a privacy-focused on-premise AI assistant for mental-health documentation.
 
 ## Citation
