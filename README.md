@@ -10,6 +10,8 @@
 
 Healthcare data breaches are often caused by insiders who can see more than they need or who browse records they have no reason to open. PHI-Guard shows how a small clinic database can enforce the HIPAA "minimum necessary" standard, keep a tamper-evident record of every access, flag suspicious behavior for review, and release research data that meets the HIPAA Safe Harbor de-identification standard.
 
+![PHI-Guard demo: the compliance report, the three planted insider threats being flagged, and audit-chain verification](https://raw.githubusercontent.com/arpitahaque/phi-guard/main/docs/demo.gif)
+
 > All data in this project is **synthetic**. Do not load real patient information into it.
 
 ## What it does
@@ -41,7 +43,7 @@ cd phi-guard
 pip install -e .               # optional: adds the `phiguard` command
 python -m phiguard demo        # build synthetic clinic, simulate a week, print report
 python -m phiguard verify      # check audit-log integrity
-python -m phiguard anomalies   # list flagged access events
+python -m phiguard anomalies   # list flagged access events (--all for every after-hours read)
 python -m phiguard export      # write de-identified research_export.csv
 ```
 

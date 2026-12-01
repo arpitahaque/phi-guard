@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- `phiguard anomalies` groups after-hours reads into one line per user per day; `--all` lists each read.
+
+### Added
+- Demo GIF in the README.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added

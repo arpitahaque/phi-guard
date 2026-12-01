@@ -14,6 +14,29 @@ def _key() -> bytes:
     return os.environ.get("PHIGUARD_KEY", "demo-key-change-me").encode()
 
 
+def _collapse_after_hours(findings: list[dict]) -> list[dict]:
+    """Group repeated AFTER_HOURS findings into one line per user per day."""
+    groups: dict[tuple, list[str]] = {}
+    out = []
+    for f in findings:
+        if f["rule"] != "AFTER_HOURS":
+            out.append(f)
+            continue
+        key = (f["actor_id"], f["day"])
+        if key not in groups:
+            groups[key] = []
+            out.append({**f, "_key": key})
+        groups[key].append(f["detail"].rsplit(" ", 1)[-1])
+    for f in out:
+        key = f.pop("_key", None)
+        if key:
+            times = sorted(groups[key])
+            n = len(times)
+            f["detail"] = (f"{n} PHI reads between {times[0]} and {times[-1]}"
+                           if n > 1 else f"PHI read at {times[0]}")
+    return out
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="phiguard",
                                 description="HIPAA-aligned database security & audit toolkit")
@@ -21,7 +44,9 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("demo", help="create synthetic clinic, simulate a week, write report")
     sub.add_parser("verify", help="verify the audit log hash chain")
-    sub.add_parser("anomalies", help="list flagged access events")
+    an = sub.add_parser("anomalies", help="list flagged access events")
+    an.add_argument("--all", action="store_true",
+                    help="list every after-hours read instead of one line per user per day")
     ex = sub.add_parser("export", help="write a de-identified research CSV")
     ex.add_argument("--out", default="research_export.csv")
     rp = sub.add_parser("report", help="write the compliance report")
@@ -48,7 +73,10 @@ def main(argv=None) -> int:
         print("Audit chain VERIFIED" if ok else f"Audit chain BROKEN at audit_id {bad}")
         return 0 if ok else 1
     if args.cmd == "anomalies":
-        for f in anomaly.detect(conn):
+        findings = anomaly.detect(conn)
+        if not args.all:
+            findings = _collapse_after_hours(findings)
+        for f in findings:
             print(f"[{f['severity'].upper()}] {f['rule']} user={f['actor_id']} "
                   f"day={f['day']} {f['detail']}")
         return 0
