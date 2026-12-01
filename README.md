@@ -99,9 +99,17 @@ tests/           pytest suite
 docs/            sample report, evaluation results, demo GIF
 ```
 
+## Related work
+
+Each part of PHI-Guard builds on established work. PHI-Guard is a small, open testbed that combines them against one clinic database, maps each to a HIPAA Security Rule section, and measures where rule-based de-identification fails. It is meant for teaching and prototyping, not production use.
+
+- **Insider-threat detection in EHR access logs:** Chen, Nyemba and Malin's [community anomaly detection system (CADS)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3905623) learns normal access patterns from real hospital logs; commercial tools such as [Imprivata Patient Privacy Intelligence](https://imprivata.com/platform/digital-identity-intelligence/patient-privacy-intelligence) monitor EHR access at scale. PHI-Guard uses four transparent threshold rules instead.
+- **Tamper-evident logs:** [Schneier and Kelsey (1999)](https://www.schneier.com/academic/archives/1999/05/secure_audit_logs_to.html) protect logs with MACs over a one-way hash chain. PHI-Guard uses a simpler keyless SHA-256 chain plus triggers that block edits.
+- **Clinical text de-identification:** [Philter](https://pmc.ncbi.nlm.nih.gov/articles/PMC7156708), NLM Scrubber, CliniDeID and others are evaluated on real clinical notes; [Heider and Meystre (2024)](https://www.jmir.org/2024/1/e55676) compare six such tools across corpora. PHI-Guard's scores come from synthetic notes and are not comparable to those results.
+
 ## Limitations and future work
 
-- The rule-based text scrubber reaches 84% recall on held-out synthetic notes (see Evaluation) but is not a substitute for a validated clinical de-identification model; next steps are testing on a public benchmark such as i2b2/n2c2 2014 and comparing with NLP-based PHI detection.
+- The rule-based text scrubber reaches 84% recall on held-out synthetic notes (see Evaluation) but is not a substitute for a validated clinical de-identification model; next steps are testing on a public benchmark such as i2b2/n2c2 2014 and comparing against Philter and NLM Scrubber using Heider and Meystre's open evaluation framework.
 - The restricted 3-digit ZIP list is an illustrative subset; production use should load the current U.S. Census list.
 - Anomaly thresholds are fixed; future work could learn per-role baselines from historical audit data.
 - Hash-chaining detects tampering inside the database; anchoring periodic chain hashes to external storage would also protect against full-table replacement.
